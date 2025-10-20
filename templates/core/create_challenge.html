@@ -1,0 +1,63 @@
+{% extends "core/base.html" %}
+{% block title %}{% if is_edit %}ویرایش چالش{% else %}ایجاد چالش{% endif %}{% endblock %}
+
+{% block content %}
+  {% if form.errors %}
+    <div class="card" style="border-color:#b91c1c;color:#b91c1c">
+      {{ form.non_field_errors }}
+      <ul class="errorlist">
+        {% for field, errs in form.errors.items %}
+          {% for e in errs %}
+            <li><strong>{{ field }}:</strong> {{ e }}</li>
+          {% endfor %}
+        {% endfor %}
+      </ul>
+    </div>
+  {% endif %}
+
+  <div class="card">
+    <h2 style="margin-top:0">{% if is_edit %}ویرایش چالش{% else %}ایجاد چالش جدید{% endif %}</h2>
+    <form method="post" novalidate>
+      {% csrf_token %}
+
+      <div class="field">
+        <label>عنوان</label>
+        {{ form.title }}
+        {{ form.title.errors }}
+      </div>
+
+      <div class="field">
+        <label>توضیحات</label>
+        {{ form.description }}
+        {{ form.description.errors }}
+      </div>
+
+      <div class="field">
+        <label>دسته‌بندی</label>
+        {{ form.category }}
+        {{ form.category.errors }}
+      </div>
+
+      {{ form.start_date }}  {{ form.end_date }}  {# Hidden واقعی #}
+
+      <div class="field">
+        <label>تاریخ شروع (شمسی)</label>
+        {{ form.start_date_jalali }}
+        <div class="muted">{{ form.start_date_jalali.help_text }}</div>
+        {{ form.start_date_jalali.errors }}
+      </div>
+
+      <div class="field">
+        <label>تاریخ پایان (شمسی)</label>
+        {{ form.end_date_jalali }}
+        <div class="muted">{{ form.end_date_jalali.help_text }}</div>
+        {{ form.end_date_jalali.errors }}
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-primary" type="submit">{% if is_edit %}ثبت تغییرات{% else %}ثبت چالش{% endif %}</button>
+        <a class="btn" href="{% url 'core:challenge_list' %}">بازگشت</a>
+      </div>
+    </form>
+  </div>
+{% endblock %}

@@ -1,0 +1,62 @@
+{% extends "core/base.html" %}
+{% block title %}داشبورد دانشجو{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width:1100px">
+  <h2 style="margin-top:0">داشبورد دانشجو</h2>
+
+  {% if parts %}
+    <div style="overflow:auto">
+      <table style="width:100%; border-collapse:collapse">
+        <thead>
+          <tr style="background:#f7f7f8; text-align:right">
+            <th style="padding:8px; border-bottom:1px solid #eee">چالش</th>
+            <th style="padding:8px; border-bottom:1px solid #eee">وضعیت</th>
+            <th style="padding:8px; border-bottom:1px solid #eee">نمره</th>
+            <th style="padding:8px; border-bottom:1px solid #eee">بازخورد استاد</th>
+            <th style="padding:8px; border-bottom:1px solid #eee">فایل/توضیح شما</th>
+            <th style="padding:8px; border-bottom:1px solid #eee">اقدام</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for p in parts %}
+            <tr>
+              <td style="padding:8px; border-bottom:1px solid #f0f0f0">
+                <a href="{% url 'core:challenge_detail' p.challenge.id %}">{{ p.challenge.title }}</a>
+              </td>
+              <td style="padding:8px; border-bottom:1px solid #f0f0f0">
+                {{ p.get_status_display }}
+              </td>
+              <td style="padding:8px; border-bottom:1px solid #f0f0f0">
+                {% if p.grade is not None %}{{ p.grade }}{% else %}-{% endif %}
+              </td>
+              <td style="padding:8px; border-bottom:1px solid #f0f0f0">
+                {% if p.feedback %}{{ p.feedback|truncatechars:80 }}{% else %}<span class="muted">—</span>{% endif %}
+              </td>
+              <td style="padding:8px; border-bottom:1px solid #f0f0f0">
+                {% if p.submission_file %}
+                  <a href="{{ p.submission_file.url }}" target="_blank">دانلود فایل</a>
+                {% else %}
+                  <span class="muted">فایلی ارسال نشده</span>
+                {% endif %}
+                {% if p.progress_report %}
+                  <div class="muted" style="margin-top:4px">توضیح: {{ p.progress_report|truncatechars:60 }}</div>
+                {% endif %}
+              </td>
+              <td style="padding:8px; border-bottom:1px solid #f0f0f0">
+                <a class="btn" href="{% url 'core:submit_progress' p.id %}">ارسال/ویرایش پاسخ</a>
+              </td>
+            </tr>
+          {% empty %}
+            <tr>
+              <td colspan="6" class="muted" style="padding:8px">هنوز در هیچ چالشی شرکت نکرده‌اید.</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p class="muted">هنوز در هیچ چالشی شرکت نکرده‌اید.</p>
+  {% endif %}
+</div>
+{% endblock %}

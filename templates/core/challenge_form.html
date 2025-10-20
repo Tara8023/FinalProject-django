@@ -1,0 +1,22 @@
+{% extends "core/base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+  <div class="card" style="max-width:760px">
+    <h2 style="margin-top:0">{{ title }}</h2>
+    <form method="post">
+      {% csrf_token %}
+      <div>{{ form.non_field_errors }}</div>
+
+      <div style="margin:8px 0"><label>عنوان</label>{{ form.title }}</div>
+      <div style="margin:8px 0"><label>توضیحات</label>{{ form.description }}</div>
+      <div style="margin:8px 0"><label>دسته‌بندی</label>{{ form.category }}</div>
+      <div style="margin:8px 0"><label>تاریخ شروع (شمسی)</label>{{ form.start_date }}</div>
+      <div style="margin:8px 0"><label>تاریخ پایان (شمسی)</label>{{ form.end_date }}</div>
+
+      <div class="actions" style="margin-top:10px">
+        <button class="btn btn-primary" type="submit">ثبت</button>
+        <a class="btn" href="{% url 'core:challenge_list' %}">بازگشت</a>
+      </div>
+    </form>
+  </div>
+{% endblock %}

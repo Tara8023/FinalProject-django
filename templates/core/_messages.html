@@ -1,0 +1,7 @@
+{% if messages %}
+  <div class="card" role="status" aria-live="polite">
+    {% for message in messages %}
+      <div style="margin:.35rem 0">{{ message }}</div>
+    {% endfor %}
+  </div>
+{% endif %}

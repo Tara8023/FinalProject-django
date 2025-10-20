@@ -1,0 +1,15 @@
+{% extends "core/base.html" %}
+{% block title %}حذف چالش{% endblock %}
+{% block content %}
+  <div class="card" style="max-width:620px">
+    <h2 style="margin-top:0">حذف چالش</h2>
+    <p>آیا از حذف «{{ ch.title }}» مطمئن هستید؟ این کار قابل بازگشت نیست.</p>
+    <form method="post">
+      {% csrf_token %}
+      <div class="actions">
+        <button class="btn btn-primary" type="submit">بله، حذف شود</button>
+        <a class="btn" href="{% url 'core:challenge_detail' ch.id %}">انصراف</a>
+      </div>
+    </form>
+  </div>
+{% endblock %}

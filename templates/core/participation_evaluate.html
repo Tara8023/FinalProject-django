@@ -1,0 +1,58 @@
+{% extends "core/base.html" %}
+{% block title %}ارزیابی مشارکت{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width:900px">
+  <h2 style="margin-top:0">ارزیابی مشارکت</h2>
+  <div class="muted" style="margin:6px 0 16px">
+    چالش: <a href="{% url 'core:challenge_detail' p.challenge_id %}">{{ p.challenge.title }}</a> —
+    دانشجو: {{ p.student.full_name|default:p.student.username }}
+  </div>
+
+  {% if p.submission_file or p.progress_report %}
+    <div class="card" style="background:#fafafa">
+      <strong>ارسال دانشجو:</strong>
+      <div style="margin-top:6px">
+        {% if p.submission_file %}
+          فایل: <a href="{{ p.submission_file.url }}" target="_blank">دانلود</a>
+        {% else %}
+          <span class="muted">فایلی ارسال نشده است.</span>
+        {% endif %}
+      </div>
+      <div style="margin-top:6px">
+        {% if p.progress_report %}
+          <div style="white-space:pre-line">{{ p.progress_report }}</div>
+        {% else %}
+          <span class="muted">توضیحی ثبت نشده است.</span>
+        {% endif %}
+      </div>
+    </div>
+  {% endif %}
+
+  <form method="post" novalidate>
+    {% csrf_token %}
+    <div style="margin:10px 0">
+      <label>وضعیت</label>
+      {{ form.status }}
+      {% for e in form.status.errors %}<div style="color:#b91c1c;font-size:12px">{{ e }}</div>{% endfor %}
+    </div>
+
+    <div style="margin:10px 0">
+      <label>نمره</label>
+      {{ form.grade }}
+      {% for e in form.grade.errors %}<div style="color:#b91c1c;font-size:12px">{{ e }}</div>{% endfor %}
+    </div>
+
+    <div style="margin:10px 0">
+      <label>بازخورد</label>
+      {{ form.feedback }}
+      {% for e in form.feedback.errors %}<div style="color:#b91c1c;font-size:12px">{{ e }}</div>{% endfor %}
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-primary" type="submit">ثبت ارزیابی</button>
+      <a class="btn" href="{% url 'core:challenge_detail' p.challenge_id %}">بازگشت به جزئیات چالش</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

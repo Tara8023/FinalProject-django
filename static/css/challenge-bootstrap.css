@@ -1,0 +1,270 @@
+/* challenge-bootstrap.css — v8 (REPLACE FILE) */
+
+/* ---------- Theme ---------- */
+:root{
+  --brand-h:230; --brand-s:95%; --brand-l:58%;
+  --brand:hsl(var(--brand-h) var(--brand-s) var(--brand-l));
+  --surface:#fff; --surface-2:#f6f7fb; --border:#e6e7ef; --text:#0d1224; --muted:#667085;
+  --success:#16a34a; --warning:#f59e0b; --danger:#ef4444; --info:#0ea5e9;
+  --r-sm:10px; --r:14px; --r-lg:22px;
+  --ink-900:#0c1024; --ink-800:#111737; --ink-700:#17224d;
+  --pop-cyan:#22d3ee; --pop-magenta:#e879f9;
+  --bs-primary:var(--brand); --bs-border-color:var(--border);
+  --bs-body-bg:var(--surface); --bs-body-color:var(--text);
+}
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800&display=swap');
+html,body{font-family:Vazirmatn,system-ui,-apple-system,Segoe UI,Roboto,"Noto Sans Arabic",Tahoma,sans-serif}
+.wrap{max-width:1120px}
+
+/* ---------- Background ---------- */
+body{
+  background:
+    radial-gradient(1100px 700px at 85% -10%, rgba(34,211,238,.18), transparent 60%),
+    radial-gradient(900px 600px at -10% 110%, rgba(232,121,249,.16), transparent 60%),
+    linear-gradient(180deg, var(--ink-900), var(--ink-800) 40%, var(--ink-700));
+  color:var(--bs-body-color);
+}
+
+/* ---------- Navbar (pills + icons) ---------- */
+.app-navbar.navbar{
+  background:linear-gradient(180deg, rgba(17,23,55,.78), rgba(17,23,55,.58));
+  backdrop-filter:saturate(160%) blur(10px);
+  box-shadow:0 10px 30px rgba(10,16,34,.12);
+}
+.navbar .navbar-brand,
+.navbar .nav-link,
+.navbar .btn,
+form[action$="logout"] button.btn{
+  display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:.25rem;
+  min-width:88px;padding:.55rem .9rem;border-radius:999px!important;
+  color:#fff!important;
+  background:linear-gradient(180deg, hsl(230 95% 40%), hsl(230 95% 34%))!important;
+  border:1px solid rgba(255,255,255,.12)!important;
+  box-shadow:0 10px 26px rgba(10,16,34,.28)!important;
+  text-align:center!important;transition:filter .18s,box-shadow .18s,transform .06s;
+}
+.navbar .navbar-brand:hover,
+.navbar .nav-link:hover,
+.navbar .btn:hover,
+form[action$="logout"] button.btn:hover{filter:brightness(1.06)}
+/* Active: آبی-بنفش */
+.navbar .navbar-brand.active,
+.navbar .nav-link.active,
+.navbar .btn.active{
+  background:linear-gradient(90deg, var(--pop-magenta), var(--bs-primary), var(--pop-cyan))!important;
+  box-shadow:0 14px 32px rgba(37,99,235,.38),0 0 0 1px rgba(255,255,255,.18) inset!important;
+  transform:translateY(-1px);
+}
+/* Icons (SVG as background) */
+.navbar .navbar-brand::before,
+.navbar .nav-link::before,
+.navbar .btn::before,
+form[action$="logout"] button.btn::before{
+  content:"";display:block;width:1.2rem;height:1.2rem;background-repeat:no-repeat;background-position:center;background-size:contain;opacity:.95
+}
+/* Home */
+.navbar a[href="/"]::before{background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path fill="%23fff" d="M7.293 1.5 1 7.793V15h4v-4h6v4h4V7.793L8.707 1.5a1 1 0 0 0-1.414 0z"/></svg>')}
+/* Challenges (target) */
+.navbar a[href^="/challenges/"]::before,
+.navbar a[href="/challenges/"]::before{
+  background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="none" stroke="%23fff" stroke-width="2"/><circle cx="8" cy="8" r="4" fill="none" stroke="%23fff" stroke-width="2"/><circle cx="8" cy="8" r="1.5" fill="%23fff"/></svg>')
+}
+/* Create challenge */
+.navbar a[href^="/challenges/create"]::before{
+  background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="none" stroke="%23fff" stroke-width="2"/><path fill="%23fff" d="M7 4h2v8H7zM4 7h8v2H4z"/></svg>')
+}
+/* Admin */
+.navbar a[href^="/admin"]::before{
+  background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path fill="%23fff" d="M9.4 1.1a1 1 0 0 0-2.8 0l-.2.66a5.5 5.5 0 0 0-1.28.74l-.67-.2a1 1 0 0 0-1.24.73l-.37 1.6a1 1 0 0 0 .51 1.13l.6.33a5.5 5.5 0 0 0 0 1.48l-.6.33a1 1 0 0 0-.51 1.13l.37 1.6a1 1 0 0 0 1.24.73l.67-.2c.39.3.82.55 1.28.74l.2.66a1 1 0 0 0 2.8 0l.2-.66c.46-.19.89-.44 1.28-.74l.67.2a1 1 0 0 0 1.24-.73l.37-1.6a1 1 0 0 0-.51-1.13l-.6-.33a5.5 5.5 0 0 0 0-1.48l.6-.33a1 1 0 0 0 .51-1.13l-.37-1.6a1 1 0 0 0-1.24-.73l-.67.2c-.39-.3-.82-.55-1.28-.74l-.2-.66zM8 6a2 2 0 110 4 2 2 0 010-4z"/></svg>')
+}
+/* Dashboards (teacher/student): آیکون سرعت‌سنج */
+.navbar a[href*="/dashboard/"]::before{
+  background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path fill="%23fff" d="M8 2a7 7 0 1 0 7 7h-2a5 5 0 1 1-5-5V2z"/><circle cx="10.5" cy="8" r="1.8" fill="%23fff"/></svg>')
+}
+/* Profile */
+.navbar a[href*="/profile"]::before{
+  background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><circle cx="8" cy="5" r="3" fill="%23fff"/><path fill="%23fff" d="M2 15a6 6 0 1 1 12 0H2z"/></svg>')
+}
+/* Login */
+.navbar a[href*="/login"]::before{
+  background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path fill="%23fff" d="M6 2h4a2 2 0 0 1 2 2v2H10V4H6v8h4v-2h2v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/><path fill="%23fff" d="M8 8l2-2v2h5v2h-5v2z"/></svg>')
+}
+/* Signup */
+.navbar a[href*="/signup"]::before{
+  background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><circle cx="6" cy="5" r="3" fill="%23fff"/><path fill="%23fff" d="M0 15a6 6 0 0 1 12 0H0z"/><path fill="%23fff" d="M13 4h2v2h-2v2h-2V6H9V4h2V2h2z"/></svg>')
+}
+/* Logout (form button) */
+form[action$="logout"] button.btn::before{
+  background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path fill="%23fff" d="M6 2h3a2 2 0 0 1 2 2v2H9V4H6v8h3v-2h2v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/><path fill="%23fff" d="M10 8 8 6v2H3v2h5v2l2-2z"/></svg>')
+}
+
+/* سلامِ کاربر (چیپ) */
+.app-navbar .text-muted-2.small{
+  font-weight:800;color:#fff;background:rgba(255,255,255,.14);
+  padding:.22rem .65rem;border-radius:999px;box-shadow:inset 0 4px 10px rgba(0,0,0,.12)
+}
+
+/* ---------- Cards ---------- */
+.card{
+  background:rgba(255,255,255,.86);
+  border:1px solid color-mix(in oklab, var(--border) 80%, transparent);
+  border-radius:18px; box-shadow:0 10px 30px rgba(10,16,34,.08);
+  transition:transform .18s, box-shadow .18s; padding:1.1rem;
+}
+.card:hover{transform:translateY(-3px); box-shadow:0 18px 40px rgba(10,16,34,.12)}
+/* فاصله‌ی بین کارت‌ها */
+.card + .card{ margin-top:1.25rem }
+
+/* Hero (اولین کارت) */
+main .card:first-of-type{
+  border-radius:24px;
+  border:1px solid color-mix(in oklab, var(--pop-cyan) 28%, var(--border));
+  background:linear-gradient(180deg, rgba(255,255,255,.95), rgba(255,255,255,.9));
+  box-shadow:0 20px 50px rgba(10,16,34,.14);
+}
+
+/* ---------- Headings + underlines ---------- */
+h1,h2,h3{font-weight:800;letter-spacing:.01em}
+h1{font-size:clamp(2rem,1.2rem + 2.5vw,3.2rem)}
+h2{font-size:clamp(1.4rem,1.1rem + 1vw,1.9rem)}
+/* زیرخط برای h1 (تیتر اصلی) */
+h1::after{
+  content:"";display:block;height:4px;margin-top:.5rem;border-radius:999px;
+  background:linear-gradient(90deg, var(--pop-magenta), var(--bs-primary), var(--pop-cyan)); opacity:.95;
+}
+/* زیرخط برای h2/h3 از جمله «دربارهٔ سامانه» */
+h2::after, h3::after{
+  content:"";display:block;height:4px;margin-top:.45rem;border-radius:999px;
+  background:linear-gradient(90deg, var(--pop-magenta), var(--bs-primary), var(--pop-cyan)); opacity:.95;
+}
+
+/* ---------- Forms ---------- */
+.form-control,.form-select,textarea{
+  background:color-mix(in oklab, var(--surface-2) 80%, transparent);
+  border:1px solid color-mix(in oklab, var(--border) 90%, transparent);
+  border-radius:14px;padding:.75rem .9rem;
+}
+.form-control:focus,.form-select:focus{
+  box-shadow:0 0 0 .25rem color-mix(in oklab, var(--brand) 30%, transparent);
+  border-color:color-mix(in oklab, var(--brand) 50%, var(--border));
+}
+.form-label{font-weight:800;color:color-mix(in oklab, var(--text) 92%, #0000)}
+
+/* ---------- Table ---------- */
+.table{overflow:hidden;border-radius:16px;box-shadow:0 8px 24px rgba(10,16,34,.06)}
+.table thead th{
+  background:color-mix(in oklab, var(--surface-2) 88%, transparent);
+  font-weight:800;letter-spacing:.01em;color:color-mix(in oklab, var(--text) 90%, #0000)
+}
+.table tbody tr:nth-child(odd){background:color-mix(in oklab, var(--surface-2) 48%, transparent)}
+.table tbody tr:hover{background:color-mix(in oklab, var(--brand) 10%, transparent)}
+
+/* ---------- Buttons ---------- */
+.btn{border-radius:999px;font-weight:800;letter-spacing:.01em;box-shadow:0 6px 16px rgba(37,99,235,.24)}
+.btn:active{transform:translateY(1px) scale(.99)}
+.btn-primary{background:linear-gradient(180deg, hsl(230 95% 52%), hsl(230 95% 40%));border:0}
+
+/* ---------- Alerts (gradient top) ---------- */
+.alert{
+  position:relative;border:1px solid color-mix(in oklab, var(--bs-primary) 28%, var(--border))!important;
+  border-radius:18px!important;background:linear-gradient(180deg, rgba(255,255,255,.94), rgba(255,255,255,.86))!important;
+  box-shadow:0 12px 34px rgba(17,23,55,.2)!important;color:color-mix(in oklab, var(--text) 98%, transparent)!important;
+  padding:1rem!important;
+}
+.alert::before{
+  content:"";position:absolute;top:0;inset-inline:0;height:4px;border-radius:18px 18px 0 0;
+  background:linear-gradient(90deg, var(--pop-magenta), var(--bs-primary), var(--pop-cyan))
+}
+.alert::after{
+  content:"";position:absolute;inset-inline-start:.9rem;top:.9rem;width:1.1rem;height:1.1rem;opacity:.85;
+  background:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path fill="%23222" d="M8 16a2 2 0 0 0 2-2H6a2 2 0 0 0 2 2z"/><path fill="%23222" d="M8 1.918l-.797.161A4.002 4.002 0 0 0 4 6c0 .628-.134 2.197-.459 3.742-.16.756-.26 1.261-.26 1.261h9.438s-.1-.505-.26-1.26C12.134 8.197 12 6.628 12 6a4.002 4.002 0 0 0-3.203-3.92L8 1.917z"/></svg>') no-repeat center/contain;
+}
+.alert a{color:var(--bs-primary)!important;text-decoration:underline;text-underline-offset:3px}
+
+/* === Logout Icon — final, high-specificity === */
+/* همه حالت‌های ممکن آدرس اکشن خروج را پوشش بده */
+.app-navbar form[action$="/logout/"] button.btn::before,
+.app-navbar form[action$="logout/"] button.btn::before,
+.app-navbar form[action$="/logout"] button.btn::before,
+.app-navbar form[action*="logout"] button.btn::before,
+.navbar      form[action*="logout"] button.btn::before,
+nav          form[action*="logout"] button.btn::before {
+  content: "";                         /* تولید pseudo-element */
+  display: block;
+  width: 1.2rem;
+  height: 1.2rem;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  /* آیکون: خروج با فلش رو به بیرون */
+  background-image: url('data:image/svg+xml;utf8,\
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">\
+<path fill="%23fff" d="M6 2h3a2 2 0 0 1 2 2v2H9V4H6v8h3v-2h2v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/>\
+<path fill="%23fff" d="M10 8 8 6v2H3v2h5v2l2-2z"/>\
+</svg>') !important;
+}
+
+/* ===== ALERT SOLID + BIG BELL (FINAL, PAGE MESSAGE ONLY) ===== */
+/* هم برای <main class="wrap"> و هم <main class="wrap container"> عمل می‌کند */
+
+/* 1) بدنه‌ی کارت پیام: تمام‌رنگ، خوانا و بولد */
+body .wrap.container .alert[role="status"],
+body main.wrap .alert[role="status"]{
+  display: flex !important;
+  align-items: flex-start !important;
+  gap: .75rem !important;
+
+  position: relative !important;
+  border: 0 !important;
+  border-radius: 18px !important;
+  box-shadow: 0 14px 36px rgba(17,23,55,.22) !important;
+
+  color: #fff !important;
+  padding: 1rem 1rem 1rem 1rem !important;
+  padding-inline-start: 2.6rem !important; /* جا برای آیکون ابتدای جمله */
+
+  /* پیش‌فرض: بنفش→آبی تا «به چشم بیاد» */
+  background: linear-gradient(135deg, #8b5cf6 0%, #2563eb 100%) !important;
+}
+
+/* 2) اگر جایی alert-info گذاشتی → فیروزه‌ای پُررنگ */
+body .wrap.container .alert.alert-info[role="status"],
+body main.wrap .alert.alert-info[role="status"]{
+  background: linear-gradient(135deg, #06b6d4 0%, #22d3ee 100%) !important;
+}
+
+/* 3) هر pseudo قبلی (نوار بالایی/آیکون‌های قبلی) را خنثی کن */
+body .wrap.container .alert[role="status"]::before,
+body .wrap.container .alert[role="status"]::after,
+body main.wrap .alert[role="status"]::before,
+body main.wrap .alert[role="status"]::after{
+  content: none !important;
+  display: none !important;
+}
+
+/* 4) زنگوله‌ی واضح و بولد ابتدای جمله (جایگزین قطعی) */
+body .wrap.container .alert[role="status"]::before,
+body main.wrap .alert[role="status"]::before{
+  content: "" !important;
+  display: block !important;
+
+  position: absolute !important;
+  top: .9rem !important;
+  inset-inline-start: .9rem !important;   /* در RTL سمت راست */
+  width: 1.6rem !important;
+  height: 1.6rem !important;
+
+  background: url('data:image/svg+xml;utf8,\
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">\
+<path fill="%23fff" d="M8 16a2 2 0 0 0 2-2H6a2 2 0 0 0 2 2z"/>\
+<path fill="%23fff" d="M8 1.9l-.8.16A4 4 0 0 0 4 6c0 .63-.13 2.2-.46 3.74-.16.76-.26 1.26-.26 1.26h9.44s-.1-.5-.26-1.26C12.13 8.2 12 6.63 12 6a4 4 0 0 0-3.2-3.92L8 1.9z"/>\
+</svg>') no-repeat center / contain !important;
+
+  filter: drop-shadow(0 2px 6px rgba(0,0,0,.35)) !important;
+}
+
+
+
+
+
+

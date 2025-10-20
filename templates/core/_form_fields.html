@@ -1,0 +1,9 @@
+{{ form.non_field_errors }}
+{% for f in form.visible_fields %}
+  <div class="field">
+    <label for="{{ f.id_for_label }}">{{ f.label }}</label>
+    {{ f }}
+    {% if f.help_text %}<small style="color:#666">{{ f.help_text }}</small>{% endif %}
+    {{ f.errors }}
+  </div>
+{% endfor %}

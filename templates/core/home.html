@@ -1,0 +1,56 @@
+{% extends "core/base.html" %}
+{% load jalali %}
+{% block title %}خانه{% endblock %}
+
+{% block content %}
+  <section class="card" style="padding:28px">
+    <h1 style="margin:0 0 8px 0;font-size:32px">سامانه تحت وب مدیریت چالش‌های دانشگاهی بین استاد و دانشجو</h1>
+    <p style="margin:0 0 16px 0;color:#444">چالش تعریف کن، شرکت کن، گزارش بده؛ همه‌چیز یک‌جا و ساده.</p>
+    <div class="actions" style="gap:10px;flex-wrap:wrap">
+      <a class="btn" href="{% url 'core:challenge_list' %}">فهرست همهٔ چالش‌ها</a>
+      {% if user.is_authenticated %}
+        {% if user.role == "teacher" or user.is_superuser or user.is_staff %}
+          <a class="btn btn-primary" href="{% url 'core:create_challenge' %}">+ ایجاد چالش</a>
+        {% endif %}
+      {% endif %}
+    </div>
+  </section>
+
+  <section class="card">
+    <h3 style="margin-top:0">دربارهٔ سامانه</h3>
+    <p class="muted" style="margin:0">هدف این سامانه مدیریت کامل چرخهٔ چالش‌هاست: تعریف توسط استاد، شرکت دانشجو، ارسال گزارش و ارزیابی — با تمرکز بر سادگی و شفافیت.</p>
+  </section>
+
+  <section class="card">
+    <div style="display:flex;align-items:center;gap:8px;justify-content:space-between;flex-wrap:wrap">
+      <h2 style="margin:0">آخرین چالش‌ها</h2>
+      <a class="btn" href="{% url 'core:challenge_list' %}">مشاهدهٔ همه</a>
+    </div>
+
+    {% if challenges %}
+      <ul style="list-style:none;margin:12px 0 0 0;padding:0">
+        {% for ch in challenges %}
+          <li class="card" style="margin:10px 0">
+            <div style="display:flex;gap:16px;justify-content:space-between;align-items:center;flex-wrap:wrap">
+              <div style="min-width:260px">
+                <div style="font-weight:700">{{ ch.title }}</div>
+                <div class="muted" style="font-size:14px">از {{ ch.start_date|jalali }} تا {{ ch.end_date|jalali }}</div>
+                {% if ch.description %}<div style="color:#444;margin-top:6px">{{ ch.description|truncatechars:120 }}</div>{% endif %}
+              </div>
+              <div class="actions" style="gap:8px">
+                <a class="btn" href="{% url 'core:challenge_detail' ch.id %}">جزئیات</a>
+                {% if user.is_authenticated and user.role == "student" %}
+                  {% if ch.can_join_time %}
+                    <a class="btn btn-primary" href="{% url 'core:join_challenge_with_id' ch.id %}">شرکت</a>
+                  {% endif %}
+                {% endif %}
+              </div>
+            </div>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="muted" style="margin-top:12px">هنوز هیچ چالشی ثبت نشده است.</p>
+    {% endif %}
+  </section>
+{% endblock %}

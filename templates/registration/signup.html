@@ -1,0 +1,19 @@
+{% extends "core/base.html" %}
+{% block title %}ثبت‌نام{% endblock %}
+{% block content %}
+  <div class="card" style="max-width:540px">
+    <h2 style="margin-top:0">ثبت‌نام</h2>
+    <form method="post">
+      {% csrf_token %}
+      <div>{{ form.non_field_errors }}</div>
+      <div class="field"><label>نام کاربری</label>{{ form.username }}</div>
+      <div class="field"><label>نام و نام‌خانوادگی</label>{{ form.full_name }}</div>
+      <div class="field"><label>نقش</label>{{ form.role }}</div>
+      <div class="field"><label>رمز عبور</label>{{ form.password1 }}</div>
+      <div class="field"><label>تکرار رمز عبور</label>{{ form.password2 }}</div>
+      <div class="actions">
+        <button class="btn btn-primary" type="submit">ثبت‌نام</button>
+      </div>
+    </form>
+  </div>
+{% endblock %}

@@ -1,0 +1,97 @@
+{% extends "core/base.html" %}
+{% load jalali %}
+
+{% block title %}جزئیات چالش{% endblock %}
+
+{% block content %}
+  <div class="card">
+    <h2 style="margin-top:0">{{ ch.title }}</h2>
+
+    <div class="muted" style="margin-bottom:8px">
+      بازهٔ زمانی:
+      {% if ch.start_date %}از {{ ch.start_date|jalali }}{% else %}—{% endif %}
+      تا
+      {% if ch.end_date %}{{ ch.end_date|jalali }}{% else %}—{% endif %}
+    </div>
+
+    {% if ch.created_by %}
+      <p class="muted" style="margin:0 0 12px 0">
+        این چالش توسط استاد {{ ch.created_by.full_name|default:ch.created_by.username }} تعریف شده است.
+      </p>
+    {% endif %}
+
+    {% if ch.description %}
+      <p style="white-space:pre-line; margin:10px 0">{{ ch.description }}</p>
+    {% else %}
+      <p class="muted" style="margin:10px 0">توضیحی ثبت نشده است.</p>
+    {% endif %}
+
+    <div class="actions" style="margin-top:12px; gap:8px; flex-wrap:wrap">
+      {% if user.is_authenticated %}
+        {% if user.is_superuser or user.is_staff or user == ch.created_by %}
+          <a class="btn" href="{% url 'core:edit_challenge' ch.id %}">ویرایش چالش</a>
+          <a class="btn" href="{% url 'core:delete_challenge' ch.id %}">حذف چالش</a>
+        {% endif %}
+
+        {% if user.role == "student" %}
+          {% if already_joined %}
+            <span class="btn">قبلاً در این چالش ثبت‌نام کرده‌اید.</span>
+          {% else %}
+            {% if can_join_time %}
+              <a class="btn btn-primary" href="{% url 'core:join_challenge_with_id' ch.id %}">شرکت در این چالش</a>
+            {% else %}
+              <span class="btn" title="خارج از بازهٔ زمانی">در حال حاضر امکان شرکت نیست</span>
+            {% endif %}
+          {% endif %}
+        {% endif %}
+      {% else %}
+        <a class="btn" href="{% url 'login' %}">برای شرکت ابتدا وارد شوید</a>
+      {% endif %}
+
+      <a class="btn" href="{% url 'core:challenge_list' %}">بازگشت به فهرست</a>
+    </div>
+  </div>
+
+  {% if user.is_authenticated %}
+    {% if user.is_superuser or user.is_staff or user == ch.created_by %}
+      <div class="card">
+        <h3 style="margin-top:0">شرکت‌کنندگان</h3>
+
+        <table style="width:100%; border-collapse:collapse">
+          <thead>
+            <tr style="text-align:right">
+              <th style="border-bottom:1px solid #e6e6e6; padding:8px">دانشجو</th>
+              <th style="border-bottom:1px solid #e6e6e6; padding:8px">وضعیت</th>
+              <th style="border-bottom:1px solid #e6e6e6; padding:8px">نمره</th>
+              <th style="border-bottom:1px solid #e6e6e6; padding:8px">اقدام</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for p in ch.participations.all %}
+              <tr>
+                <td style="border-bottom:1px solid #f0f0f0; padding:8px">
+                  {{ p.student.full_name|default:p.student.username }}
+                </td>
+                <td style="border-bottom:1px solid #f0f0f0; padding:8px">
+                  {{ p.get_status_display }}
+                </td>
+                <td style="border-bottom:1px solid #f0f0f0; padding:8px">
+                  {% if p.grade is not None %}{{ p.grade }}{% else %}-{% endif %}
+                </td>
+                <td style="border-bottom:1px solid #f0f0f0; padding:8px">
+                  <a class="btn" href="{% url 'core:evaluate_participation' p.id %}">ارزیابی</a>
+                </td>
+              </tr>
+            {% empty %}
+              <tr>
+                <td colspan="4" class="muted" style="padding:8px">
+                  تا این لحظه دانشجویی شرکت نکرده است.
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% endif %}
+  {% endif %}
+{% endblock %}

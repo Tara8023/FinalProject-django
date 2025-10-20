@@ -1,0 +1,51 @@
+{% extends "core/base.html" %}
+{% load jalali %}
+{% block title %}ارسال برای چالش{% endblock %}
+
+{% block content %}
+  <div class="card" style="max-width:760px">
+    <h2 style="margin:0 0 10px 0">شما در این چالش عضو شدید </h2>
+    <p class="muted" style="margin-top:0">
+      چالش: <strong>{{ p.challenge.title }}</strong>
+      — بازه: از {{ p.challenge.start_date|jalali }} تا {{ p.challenge.end_date|jalali }}
+    </p>
+
+    <hr style="border:none;border-top:1px solid #eee;margin:16px 0">
+
+    <h3 style="margin:0 0 10px 0">آپلود فایل و ثبت توضیحات</h3>
+
+    <form method="post" enctype="multipart/form-data" novalidate>
+      {% csrf_token %}
+
+      {# خطاهای کلی فرم #}
+      {% if form.non_field_errors %}
+        <div class="card" style="background:#fff3f3;border-color:#f5c2c7;margin-bottom:10px">
+          {% for e in form.non_field_errors %}<div>{{ e }}</div>{% endfor %}
+        </div>
+      {% endif %}
+
+      <div style="margin:10px 0">
+        <label>توضیحات</label>
+        {{ form.progress_report }}
+        {% for e in form.progress_report.errors %}
+          <div style="color:#b91c1c;font-size:12px;margin-top:4px">{{ e }}</div>
+        {% endfor %}
+      </div>
+
+      <div style="margin:10px 0">
+        <label>فایل ارسالی</label>
+        {{ form.submission_file }}
+        {% for e in form.submission_file.errors %}
+          <div style="color:#b91c1c;font-size:12px;margin-top:4px">{{ e }}</div>
+        {% endfor %}
+      </div>
+
+      <div class="actions" style="gap:8px">
+        <button class="btn btn-primary" type="submit">ذخیره</button>
+        <a class="btn" href="{% url 'core:challenge_detail' p.challenge.id %}">بازگشت به جزئیات چالش</a>
+        {# اگر داشبورد دانشجو داری و می‌خواهی دکمه‌اش هم باشد، این خط را باز کن: #}
+        {# <a class="btn" href="{% url 'core:dashboard_student' %}">داشبورد دانشجو</a> #}
+      </div>
+    </form>
+  </div>
+{% endblock %}
