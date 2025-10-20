@@ -143,3 +143,17 @@ if dj_database_url:
     _db = dj_database_url.config(default=None, conn_max_age=600)
     if _db:
         DATABASES["default"] = _db
+
+# استفاده از Postgres اگر DATABASE_URL وجود داشت
+import os
+try:
+    import dj_database_url
+    url = os.environ.get("DATABASE_URL")
+    if url:
+        DATABASES["default"] = dj_database_url.parse(
+            url,
+            conn_max_age=600,
+            ssl_require=False,  # برای Internal URL
+        )
+except Exception:
+    pass
