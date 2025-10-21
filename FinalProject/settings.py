@@ -23,6 +23,7 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     "core",
+    "jalali_date",
 ]
 
 AUTH_USER_MODEL = "core.CustomUser"
@@ -157,3 +158,8 @@ try:
         )
 except Exception:
     pass
+
+JALALI_DATE_DEFAULTS = {
+    'STRFTIME_FORMAT': '%Y/%m/%d',
+    'PERSIAN_DIGITS': True,
+}
