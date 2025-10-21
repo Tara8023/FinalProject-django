@@ -3,6 +3,8 @@ from django.contrib.auth.forms import UserCreationForm, PasswordChangeForm
 from .models import CustomUser, Participation, Challenge
 import jdatetime, re
 from datetime import date
+from .utils import parse_jalali_date
+
 
 # --- اعداد فارسی → انگلیسی ---
 _FA_DIGITS = "۰۱۲۳۴۵۶۷۸۹"
@@ -73,3 +75,4 @@ class AdminProfileForm(ProfileForm):
     """فرم ویرایش پروفایل برای ادمین/استاد (با امکان تغییر نقش)"""
     class Meta(ProfileForm.Meta):
         fields = ("username", "full_name", "email", "role")
+
